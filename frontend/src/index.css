@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+:root {
+  --primary-color: #0E7490;
+  --primary-hover: #155E75;
+  --bg-color: #F3F4F6;
+  --card-bg: #FFFFFF;
+  --text-main: #1F2937;
+  --text-muted: #6B7280;
+  --border-color: #E5E7EB;
+
+  --sidebar-width: 250px;
+  --header-height: 60px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans TC', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Base styles for touch targets */
+button,
+input,
+select {
+  min-height: 44px;
+  /* Touch-friendly size */
+  font-family: inherit;
+}
+
+/* Layout Utilities */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+/* Responsive Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: white;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.sidebar nav a {
+  text-decoration: none;
+  color: var(--text-main);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.sidebar nav a:hover {
+  background-color: var(--bg-color);
+}
+
+.sidebar nav a.active {
+  background-color: rgba(14, 116, 144, 0.1);
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+/* Mobile First: Hide sidebar by default, overlay it when active */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    z-index: 50;
+    height: 100%;
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+/* Desktop: Sidebar is static */
+@media (min-width: 769px) {
+  .sidebar {
+    position: static;
+    transform: none;
+  }
+
+  .mobile-menu-btn {
+    display: none;
+  }
+}
+
+/* Top Navigation (Header) */
+.top-header {
+  height: var(--header-height);
+  background-color: white;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  justify-content: space-between;
+}
+
+/* Page Content Area */
+.page-container {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+/* Grid & Cards for Data Display */
+.data-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .data-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-color);
+}
